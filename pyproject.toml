@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "contracts"
+version = "0.1.0"
+description = "Shared communication contracts for microservices"
+dependencies = [
+    "grpcio==1.86.1",
+    "protobuf==7.36.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "grpcio-tools==1.86.1",
+]
+
+[tool.setuptools.packages.find]
+include = ["contracts*"]
+
+[tool.setuptools.package-data]
+"contracts.grpc" = ["*.proto"]

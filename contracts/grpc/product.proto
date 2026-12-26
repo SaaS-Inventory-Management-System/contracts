@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package zalogica.product.v1;
+
+service ProductService {
+    rpc ArticleExists (ArticleExistsRequest) returns (ArticleExistsResponse);
+}
+
+message ArticleExistsRequest {
+    string tenant_id = 1;
+    string article_id = 2;
+}
+
+message ArticleExistsResponse {
+    bool exists = 1;
+}
