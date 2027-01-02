@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package zalogica.supplier.v1;
+
+service SupplierService {
+    rpc SupplierExists (SupplierExistsRequest) returns (SupplierExistsResponse);
+    rpc SupplierArticleExists (SupplierArticleExistsRequest) returns (SupplierArticleExistsResponse);
+}
+
+message SupplierExistsRequest {
+    string tenant_id = 1;
+    string supplier_id = 2;
+}
+
+message SupplierExistsResponse {
+    bool exists = 1;
+}
+
+message SupplierArticleExistsRequest {
+    string tenant_id = 1;
+    string supplier_id = 2;
+    string article_id = 3;
+}
+
+message SupplierArticleExistsResponse {
+    bool exists = 1;
+}
